@@ -24,3 +24,15 @@ test "a gap between feasible lots blocks the exact target" {
     })
     is Err(Blocked(1, 0, 8))
 }
+
+///|
+test "replan with locked purchases and shutdowns" {
+  let p = base()
+  let problem : Problem = { initial: 0, periods: [p, p, p], }
+  let result = replan(problem, [Some(2), None, Some(0)])
+  assert_eq(result.entries.map(fn(e) { e.order }), [2, 4, 0])
+  guard! (Ok(replan(problem, [Some(0), None, None])) catch { e => Err(e) })
+    is Err(Blocked(0, _, _))
+  guard! (Ok(replan(problem, [Some(9), None, None])) catch { e => Err(e) })
+    is Err(Invalid(0, _))
+}

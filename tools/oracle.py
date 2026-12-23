@@ -73,3 +73,5 @@ for i in range(100):
                     setup=r(8), holding=r(4)) for _ in range(r(1, 6))]
     passed += check(dict(initial=r(8), periods=periods))
 print(f"Exact matches: sample + 100 generated ({passed} feasible, {100-passed} blocked)")
+shutdown = run(sample, "replan", "[null,null,null,0,null,null]")["result"]
+assert shutdown["total"] == "10308" and shutdown["entries"][3]["order"] == 0

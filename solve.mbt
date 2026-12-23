@@ -58,6 +58,7 @@ fn transition(
 fn forward(
   problem : Problem,
   history : Array[Array[Int64]]?,
+  locks~ : Array[Int32?] = [],
 ) -> Plan raise PlanError {
   let n = validate(problem) + 1
   let mut prev = Array::make(n, Inf)
@@ -68,7 +69,12 @@ fn forward(
     if history is Some(rows) {
       rows.push(prev)
     }
-    let (cost, parent) = transition(prev, p)
+    let fixed = if locks.is_empty() { None } else { locks[t] }
+    let (cost, parent) = match fixed {
+      None => transition(prev, p)
+      Some(q) =>
+        transition(prev, { ..p, minimum: q, limit: q, }, positive_only=q > 0)
+    }
     best = -1
     for y in 0..<n {
       if y < p.safety || y > p.capacity {
@@ -109,4 +115,21 @@ fn forward(
 /// Find the globally cheapest feasible plan, or report the first dead period.
 pub fn solve(problem : Problem) -> Plan raise PlanError {
   forward(problem, None)
+}
+
+///|
+/// Reoptimize with exact committed quantities. None leaves a period free.
+pub fn replan(problem : Problem, locks : Array[Int32?]) -> Plan raise PlanError {
+  ignore(validate(problem))
+  if locks.length() != problem.periods.length() {
+    raise Invalid(-1, "lock count mismatch")
+  }
+  for t, p in problem.periods {
+    if locks[t] is Some(q) {
+      if q < 0 || q > p.limit || (q > 0 && q < p.minimum) || q % p.pack != 0 {
+        raise Invalid(t, "invalid locked lot")
+      }
+    }
+  }
+  forward(problem, None, locks~)
 }

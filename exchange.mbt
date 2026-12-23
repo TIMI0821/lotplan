@@ -76,6 +76,20 @@ pub fn request(text : String, mode : String, argument : String) -> Json {
         }
         ToJson::to_json(frontier(problem, k))
       }
+      "replan" => {
+        guard decode(argument) is Array(items) else {
+          raise Invalid(-1, "expected lock array")
+        }
+        let locks : Array[Int32?] = []
+        for t, item in items {
+          match item {
+            Null => locks.push(None)
+            Number(x, ..) => locks.push(Some(x.to_int()))
+            _ => raise Invalid(t, "expected quantity or null")
+          }
+        }
+        ToJson::to_json(replan(problem, locks))
+      }
       "evaluate" => {
         let orders : Array[Int32] = @json.from_json(decode(argument)) catch {
           _ => raise Invalid(-1, "expected order array")
