@@ -28,11 +28,8 @@
 
 代码、中文材料、自建业务算例、测试及工作流由 Codex 按参赛者需求生成和验证。参赛者提交前应审阅、理解并能维护实现，如实披露 AI 参与。无第三方算法源码移植。核心使用工具链自带 [moonbitlang/core](https://github.com/moonbitlang/core)；Node 宿主只读标准输入、参数并设置退出状态。Python 标准库负责验证。moon-mrp 仅供独立调用示例，未打包其源码。其余对照项目仅供调研。
 
-## 公开交付待办
+## 公开交付核验
 
-按[十二月官网](https://moonbitlang.github.io/Hackathon2026/)和本地 11 月 7 日自查表分开核验。官网要求公开可追踪开发，已有本地历史无法证明此前公开持续开发。截止时间、当期提交门槛和补充要求以赛事通知为准。
+[仓库](https://github.com/TIMI0821/lotplan) · [线上 CI](https://github.com/TIMI0821/lotplan/actions/workflows/verify.yml) · [Mooncakes](https://mooncakes.io/docs/TIMI0821/lotplan)
 
-- 核对 Git 作者、账号、模块名和拟用仓库地址。创建公开仓库后补 moon.mod 的 repository、申报地址和实际贡献说明。尽早公开，保留后续真实提交、问题记录与更新。
-- 核验默认分支最新 Actions 的检查、构建、测试与示例，保存运行链接。当前配置使用稳定版，升级可能改变格式化或接口文件。
-- 使用所属账号发布 Mooncakes 0.1.0，在新环境运行 moon update 和 python tools/consumer.py --public，核对解析版本，再记录公开包、标签与提交。当前 ZIP 仅供本地验证。
-- 完成飞书报名、加入赛事交流群并按要求修改昵称，使用报名 GitHub 账号登录 MoonBit365。
+运行 `moon update` 和 `python tools/consumer.py --public` 从注册表解析依赖，核对结果及版本。初始开发在本地完成，早期提交不代表当时已公开。参赛者应按[十二月官网](https://moonbitlang.github.io/Hackathon2026/)核对当期通知，完成飞书报名、加入赛事交流群并使用报名账号登录 MoonBit365。

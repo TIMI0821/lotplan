@@ -10,6 +10,6 @@
 
 **核心与差异**　moon-mrp 提供 BOM 展开和规则式补货，benchkitmap 支持套件缺料和包装选择。本库接收逐期毛需求与固定到货，用同余分组单调队列和前后向动态规划，在起订、包装、仓容与价格约束下一次计算所有单期干预的最优代价，支持锁单重排和次数成本前沿。范围为确定性单物料、当期到货、期末仓容、无欠交。
 
-**本期交付**　新建 MoonBit 库和 Node CLI，已完成本地双后端测试、穷举对照、独立调用。公开 CI 与发包待完成。AI 辅助原创实现，无上游代码移植，MIT。独立示例使用 [moon-mrp 0.3.0](https://github.com/sun-zhao12/moon-mrp)（MIT）。[对照与证据](verification.md)。
+**本期交付**　新建 MoonBit 库和 Node CLI，已完成本地双后端测试、穷举对照、独立调用。[持续集成](https://github.com/TIMI0821/lotplan/actions) · [发行包](https://mooncakes.io/docs/TIMI0821/lotplan)。AI 辅助原创实现，无上游代码移植，MIT。独立示例使用 [moon-mrp 0.3.0](https://github.com/sun-zhao12/moon-mrp)（MIT）。[对照与证据](verification.md)。
 
-**拟用 GitHub 地址**　https://github.com/TIMI0821/lotplan （公开后核对，提交正式申报前删除本提示）。
+**GitHub 地址**　https://github.com/TIMI0821/lotplan。

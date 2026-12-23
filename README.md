@@ -32,7 +32,7 @@ Bash 可用 `node _build/js/release/build/cmd/lotplan/lotplan.js analyze < examp
 
 ## 嵌入 MoonBit
 
-0.1.0 为本地候选版。公开发布后用 `moon add TIMI0821/lotplan`，在 moon.pkg 的 import 块中加入 `"TIMI0821/lotplan" @lp,`。当前可直接运行下方独立调用测试。
+从 [Mooncakes](https://mooncakes.io/docs/TIMI0821/lotplan) 安装 0.1.0，用 `moon add TIMI0821/lotplan`，在 moon.pkg 的 import 块中加入 `"TIMI0821/lotplan" @lp,`。当前可直接运行下方独立调用测试。
 
 ```moonbit
 fn main {
@@ -84,6 +84,6 @@ moon update
 python tools/consumer.py
 ```
 
-oracle 穷举六周算例和固定种子 100 组小实例。consumer 在临时工作区解包本地发行 ZIP，接入 moon-mrp 0.3.0，预期打印 `MRP=300 optimized=258`。首次获取该示例依赖需联网。公开发布后另跑 `python tools/consumer.py --public` 核验注册表版本。
+oracle 穷举六周算例和固定种子 100 组小实例。consumer 在临时工作区解包本地发行 ZIP，接入 moon-mrp 0.3.0，预期打印 `MRP=300 optimized=258`。首次获取该示例依赖需联网。另跑 `python tools/consumer.py --public` 核验注册表版本。
 
-[查重与验收记录](docs/verification.md) · [申报草稿](docs/proposal.md) · [MIT](LICENSE)
+[查重与验收记录](docs/verification.md) · [项目申报说明](docs/proposal.md) · [MIT](LICENSE)
