@@ -3,3 +3,7 @@ target/
 .mooncakes/
 .review/
 node_modules/
+
+# Local application documents contain personal contact information.
+lotplan-项目申报书.docx
+lotplan-项目申报书.pdf
