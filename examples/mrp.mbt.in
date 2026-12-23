@@ -1,0 +1,36 @@
+/// Exact conversion for the whole cartons used in this example.
+fn cartons(q : @mrp.Qty) -> Int {
+  guard! q.milli >= 0L && q.milli <= 1000000000L && q.milli % 1000L == 0L
+  (q.milli / 1000L).to_int()
+}
+
+fn main {
+  let item : @mrp.Item = {
+    sku: "BOX", unit: "EA", on_hand: @mrp.Qty::zero(),
+    safety: @mrp.SafetyStock::Fixed(@mrp.Qty::zero()),
+    max_stock: @mrp.Qty::zero(), lead_time: 0, yield_per_mille: 1000,
+    lot: @mrp.LotForLot, phantom: false,
+  }
+  let schedule = @mrp.plan({
+    horizon: 2, items: [item], bom: [], receipts: [], conversions: [],
+    demands: [
+      {id: "web", item: "BOX", bucket: 0, quantity: @mrp.Qty::int(12)},
+      {id: "shop", item: "BOX", bucket: 1, quantity: @mrp.Qty::int(8)},
+    ],
+    policy: @mrp.Strict,
+  }).unwrap()
+  let periods : Array[@lp.Period] = []
+  let baseline = []
+  for b in schedule.items[0].buckets {
+    periods.push({
+      demand: cartons(b.gross), receipts: cartons(b.scheduled),
+      safety: 0, capacity: 24, pack: 4, minimum: 4, limit: 24,
+      price: 10, setup: 50, holding: 1,
+    })
+    baseline.push(cartons(b.planned_receipt))
+  }
+  let input : @lp.Problem = { initial: cartons(item.on_hand), periods }
+  let before = @lp.evaluate(input, baseline) catch { _ => abort("baseline") }
+  let after = @lp.solve(input) catch { _ => abort("solve") }
+  println("MRP=\{before.total} optimized=\{after.total}")
+}
