@@ -51,11 +51,12 @@ pub(all) struct Entry {
   holding : Int64
 }
 
-#derive(Eq, @debug.Debug, @json.ToJson)
+#derive(Eq, @debug.Debug)
 pub(all) struct Impact {
   skip : Int64?
   buy : Int64?
 }
+pub impl @json.ToJson for Impact
 
 #derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct Period {

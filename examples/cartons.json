@@ -1,0 +1,11 @@
+{
+  "initial": 8,
+  "periods": [
+    {"demand":16,"receipts":0,"price":120,"limit":48,"minimum":12,"pack":4,"safety":4,"capacity":36,"setup":200,"holding":6},
+    {"demand":12,"receipts":4,"price":155,"limit":24,"minimum":12,"pack":4,"safety":4,"capacity":36,"setup":200,"holding":6},
+    {"demand":20,"receipts":0,"price":140,"limit":0,"minimum":12,"pack":4,"safety":4,"capacity":36,"setup":200,"holding":6},
+    {"demand":8,"receipts":0,"price":100,"limit":36,"minimum":12,"pack":4,"safety":4,"capacity":36,"setup":200,"holding":6},
+    {"demand":16,"receipts":0,"price":125,"limit":36,"minimum":12,"pack":4,"safety":4,"capacity":36,"setup":200,"holding":6},
+    {"demand":12,"receipts":0,"price":130,"limit":24,"minimum":12,"pack":4,"safety":0,"capacity":0,"setup":200,"holding":6}
+  ]
+}

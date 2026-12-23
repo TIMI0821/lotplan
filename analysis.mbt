@@ -1,7 +1,7 @@
 ///|
 /// Extra cost when the period is forced closed or forced to order.
 /// None means the corresponding policy is infeasible.
-#derive(Debug, Eq, ToJson)
+#derive(Debug, Eq)
 pub(all) struct Impact {
   skip : Int64?
   buy : Int64?
@@ -62,4 +62,20 @@ pub fn analyze(problem : Problem) -> Analysis raise PlanError {
     }
   }
   { plan, impacts, }
+}
+
+///|
+pub impl ToJson for Impact with fn to_json(self) {
+  {
+    "skip": if self.skip is Some(v) {
+      ToJson::to_json(v)
+    } else {
+      Json::null()
+    },
+    "buy": if self.buy is Some(v) {
+      ToJson::to_json(v)
+    } else {
+      Json::null()
+    },
+  }
 }
