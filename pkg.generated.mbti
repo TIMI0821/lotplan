@@ -11,6 +11,8 @@ pub fn analyze(Problem) -> Analysis raise PlanError
 
 pub fn evaluate(Problem, Array[Int32]) -> Plan raise PlanError
 
+pub fn frontier(Problem, Int32) -> Array[Choice] raise PlanError
+
 pub fn solve(Problem) -> Plan raise PlanError
 
 pub fn validate(Problem) -> Int32 raise PlanError
@@ -27,6 +29,12 @@ pub(all) suberror PlanError {
 pub(all) struct Analysis {
   plan : Plan
   impacts : Array[Impact]
+}
+
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub(all) struct Choice {
+  count : Int32
+  plan : Plan
 }
 
 #derive(Eq, @debug.Debug, @json.ToJson)
