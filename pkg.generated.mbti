@@ -7,6 +7,8 @@ import {
 }
 
 // Values
+pub fn evaluate(Problem, Array[Int32]) -> Plan raise PlanError
+
 pub fn validate(Problem) -> Int32 raise PlanError
 
 // Errors
@@ -17,6 +19,16 @@ pub(all) suberror PlanError {
 }
 
 // Types and methods
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub(all) struct Entry {
+  opening : Int32
+  order : Int32
+  closing : Int32
+  purchase : Int64
+  setup : Int64
+  holding : Int64
+}
+
 #derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct Period {
   demand : Int32
@@ -29,6 +41,12 @@ pub(all) struct Period {
   price : Int32
   setup : Int32
   holding : Int32
+}
+
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub(all) struct Plan {
+  entries : Array[Entry]
+  total : Int64
 }
 
 #derive(@debug.Debug, @json.FromJson, @json.ToJson)
