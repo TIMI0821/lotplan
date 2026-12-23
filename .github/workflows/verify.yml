@@ -1,0 +1,37 @@
+name: verify
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install stable MoonBit
+        shell: bash
+        run: |
+          set -eo pipefail
+          curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
+          echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+      - name: Check, build and test both library targets
+        run: |
+          set -eu
+          moon version --all
+          moon update
+          moon fmt --check
+          for target in wasm-gc js; do
+            moon check --deny-warn --target "$target"
+            moon build --release --deny-warn --target "$target"
+            moon test --deny-warn --target "$target"
+          done
+          moon info
+          git diff --exit-code -- '*.mbti'
+      - run: python tools/oracle.py
+      - run: python tools/consumer.py
