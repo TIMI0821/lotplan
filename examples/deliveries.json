@@ -1,0 +1,8 @@
+{
+  "initial": 0,
+  "periods": [
+    {"demand":2,"receipts":0,"minimum":0,"limit":8,"pack":1,"safety":0,"capacity":8,"price":3,"setup":0,"holding":1},
+    {"demand":2,"receipts":0,"minimum":0,"limit":8,"pack":1,"safety":0,"capacity":8,"price":3,"setup":0,"holding":1},
+    {"demand":2,"receipts":0,"minimum":0,"limit":8,"pack":1,"safety":0,"capacity":8,"price":3,"setup":0,"holding":1}
+  ]
+}
