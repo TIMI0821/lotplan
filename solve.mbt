@@ -4,7 +4,11 @@ const Inf : Int64 = 4000000000000000000L
 ///|
 /// Minimize prev[x] + price*q + setup*[q>0] with q=y+demand-receipts-x.
 /// For each residue of y, the eligible x window moves by exactly one pack.
-fn transition(prev : Array[Int64], p : Period) -> (Array[Int64], Array[Int32]) {
+fn transition(
+  prev : Array[Int64],
+  p : Period,
+  positive_only~ : Bool = false,
+) -> (Array[Int64], Array[Int32]) {
   let n = prev.length()
   let cost = Array::make(n, Inf)
   let parent = Array::make(n, -1)
@@ -20,7 +24,7 @@ fn transition(prev : Array[Int64], p : Period) -> (Array[Int64], Array[Int32]) {
     let mut x = ((r + shift) % step + step) % step
     for y = r; y < n; y = y + step {
       let z = y + shift
-      if z >= 0 && z < n && prev[z] != Inf {
+      if !positive_only && z >= 0 && z < n && prev[z] != Inf {
         cost[y] = prev[z]
         parent[y] = z
       }
@@ -53,7 +57,7 @@ fn transition(prev : Array[Int64], p : Period) -> (Array[Int64], Array[Int32]) {
 ///|
 fn forward(
   problem : Problem,
-  history : Array[Array[Int64]],
+  history : Array[Array[Int64]]?,
 ) -> Plan raise PlanError {
   let n = validate(problem) + 1
   let mut prev = Array::make(n, Inf)
@@ -61,7 +65,9 @@ fn forward(
   let parents = []
   let mut best = problem.initial
   for t, p in problem.periods {
-    history.push(prev)
+    if history is Some(rows) {
+      rows.push(prev)
+    }
     let (cost, parent) = transition(prev, p)
     best = -1
     for y in 0..<n {
@@ -102,5 +108,5 @@ fn forward(
 ///|
 /// Find the globally cheapest feasible plan, or report the first dead period.
 pub fn solve(problem : Problem) -> Plan raise PlanError {
-  forward(problem, [])
+  forward(problem, None)
 }

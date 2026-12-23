@@ -7,6 +7,8 @@ import {
 }
 
 // Values
+pub fn analyze(Problem) -> Analysis raise PlanError
+
 pub fn evaluate(Problem, Array[Int32]) -> Plan raise PlanError
 
 pub fn solve(Problem) -> Plan raise PlanError
@@ -21,6 +23,12 @@ pub(all) suberror PlanError {
 }
 
 // Types and methods
+#derive(@debug.Debug, @json.ToJson)
+pub(all) struct Analysis {
+  plan : Plan
+  impacts : Array[Impact]
+}
+
 #derive(Eq, @debug.Debug, @json.ToJson)
 pub(all) struct Entry {
   opening : Int32
@@ -29,6 +37,12 @@ pub(all) struct Entry {
   purchase : Int64
   setup : Int64
   holding : Int64
+}
+
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub(all) struct Impact {
+  skip : Int64?
+  buy : Int64?
 }
 
 #derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
