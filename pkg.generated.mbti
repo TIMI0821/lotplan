@@ -13,6 +13,10 @@ pub fn evaluate(Problem, Array[Int32]) -> Plan raise PlanError
 
 pub fn frontier(Problem, Int32) -> Array[Choice] raise PlanError
 
+pub fn parse(String) -> Problem raise PlanError
+
+pub fn request(String, String, String) -> @json.Json
+
 pub fn solve(Problem) -> Plan raise PlanError
 
 pub fn validate(Problem) -> Int32 raise PlanError
