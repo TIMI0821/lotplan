@@ -1,0 +1,9 @@
+import {
+  "TIMI0821/lotplan" @planner,
+}
+
+pkgtype(kind: "executable")
+
+options(
+  supported_targets: "js",
+)
