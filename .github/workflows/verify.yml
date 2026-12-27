@@ -25,10 +25,19 @@ jobs:
           set -eu
           moon version --all
           # dpkg sorts "~rc" before the final release. Ignore build metadata.
+          meets_minimum() {
+            local normalized
+            normalized=$(printf '%s' "$1" | sed 's/^v//; s/+.*$//; s/-/~/')
+            dpkg --compare-versions "$normalized" ge '1.0.0~rc3'
+          }
+          if meets_minimum v1.0.0-rc2+test; then
+            echo "::error::Compiler check accepted rc2"
+            exit 1
+          fi
+          meets_minimum v1.0.0-rc3+test
+          meets_minimum v1.0.0
           version=$(moonc -v | awk '{print $1}')
-          version=${version#v}
-          version=${version%%+*}
-          dpkg --compare-versions "${version/-/~}" ge '1.0.0~rc3' || {
+          meets_minimum "$version" || {
             echo "::error::Expected moonc >= 1.0.0-rc3, got $version"
             exit 1
           }
