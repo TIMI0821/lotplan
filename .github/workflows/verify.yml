@@ -24,6 +24,14 @@ jobs:
         run: |
           set -eu
           moon version --all
+          # dpkg sorts "~rc" before the final release. Ignore build metadata.
+          version=$(moonc -v | awk '{print $1}')
+          version=${version#v}
+          version=${version%%+*}
+          dpkg --compare-versions "${version/-/~}" ge '1.0.0~rc3' || {
+            echo "::error::Expected moonc >= 1.0.0-rc3, got $version"
+            exit 1
+          }
           moon update
           moon fmt --check
           for target in wasm-gc js; do

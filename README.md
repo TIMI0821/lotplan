@@ -14,7 +14,7 @@
 
 ## 从源码运行
 
-使用 [MoonBit 工具链](https://www.moonbitlang.com/download/)。本地验证环境为 Windows、moon 0.1.20261126、moonc v1.0.0-rc1+3c0520448、Node 24.13、Python 3.14。库支持 wasm-gc、js。命令行仅用 Node，Python 3.10+ 用于独立验证。进入仓库根目录后在 PowerShell 执行
+使用 [MoonBit 工具链](https://www.moonbitlang.com/download/)。运行 `moon version --all`，确认 `moonc` 至少为 `1.0.0-rc3`。本地复验环境为 Windows、moon 0.1.20261218、moonc v1.0.0-rc3+59b6157b9、Node 24.13、Python 3.14。库支持 wasm-gc、js。命令行仅用 Node，Python 3.10+ 用于独立验证。进入仓库根目录后在 PowerShell 执行
 
 ```powershell
 moon version --all
