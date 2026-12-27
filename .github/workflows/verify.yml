@@ -1,48 +1,37 @@
 name: verify
-on: [push, pull_request]
+on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
+
 jobs:
   verify:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
           node-version: 24
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - name: Install stable MoonBit
+      - uses: moonbit-community/setup-moonbit@04293a8a813bfd4b6c2fce22701b52ae1050d100
+      - name: Verify compiler and format
         shell: bash
         run: |
-          set -eo pipefail
-          curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
-          echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
-      - name: Check, build and test both library targets
-        run: |
-          set -eu
+          set -euo pipefail
           moon version --all
-          # dpkg sorts "~rc" before the final release. Ignore build metadata.
-          meets_minimum() {
-            local normalized
-            normalized=$(printf '%s' "$1" | sed 's/^v//; s/+.*$//; s/-/~/')
-            dpkg --compare-versions "$normalized" ge '1.0.0~rc3'
-          }
-          if meets_minimum v1.0.0-rc2+test; then
-            echo "::error::Compiler check accepted rc2"
-            exit 1
-          fi
-          meets_minimum v1.0.0-rc3+test
-          meets_minimum v1.0.0
-          version=$(moonc -v | awk '{print $1}')
-          meets_minimum "$version" || {
-            echo "::error::Expected moonc >= 1.0.0-rc3, got $version"
-            exit 1
-          }
+          python tools/check_compiler.py
           moon update
           moon fmt --check
+      - name: Check, build and test both library targets
+        shell: bash
+        run: |
+          set -euo pipefail
           for target in wasm-gc js; do
             moon check --deny-warn --target "$target"
             moon build --release --deny-warn --target "$target"
@@ -50,5 +39,37 @@ jobs:
           done
           moon info
           git diff --exit-code -- '*.mbti'
+      - name: Native release tests
+        if: runner.os != 'Windows'
+        run: moon test --target native --release --deny-warn
       - run: python tools/oracle.py
       - run: python tools/consumer.py
+      - run: python tools/site.py
+      - run: node tools/check_site.mjs
+      - name: Benchmark release JS
+        if: runner.os == 'Linux'
+        run: node tools/benchmark.mjs
+      - name: Upload verified static files
+        if: runner.os == 'Linux' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _build/site
+
+  deploy:
+    needs: verify
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - id: publish
+        uses: actions/deploy-pages@v4

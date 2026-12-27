@@ -1,5 +1,11 @@
 # LotPlan · 多期整箱补货优化
 
+[在线模拟器](https://timi0821.github.io/lotplan/) · [性能基准](docs/benchmarks.md) · [三系统 CI](https://github.com/TIMI0821/lotplan/actions/workflows/verify.yml)
+
+打开网页后，关闭第 4 周供货，观察最优成本从 90.00 元变为 103.08 元。切换到「收货频次」并选择「次数与成本」，可查看不同下单次数上限对应的最低成本。可改需求、价格、库存、到货和供货约束，导出 CSV。页面在浏览器内调用由 MoonBit 编译的 JS，数据不提交给服务器。
+
+网页中的「原方案」使用固定订单量，按当前参数复算。若原方案已不可行，改为比较当前最优成本与场景初始最优成本。为控制交互延迟，网页库存与仓容上限设为 5000 件。两组输入直接来自 examples 目录。
+
 为已知逐期需求的单个物料安排到货。供应商有起订量、整箱倍数和每期供货上限，仓库有期末库存上下限。LotPlan 给出全周期最低成本、逐笔账单、单期停单代价和可执行替代方案。核心只依赖 MoonBit 标准库。
 
 **六周纸箱采购示例**（自建算例，金额单位为分）。期初 8 件，第三周停供，末周清仓。原方案和最优方案都买 72 件，差别在于何时买。
@@ -68,6 +74,22 @@ fn main {
 | frontier | 给定次数上限 K，按次数递增返回成本严格下降的可行方案。空数组表示预算内无解 |
 
 CLI 成功输出 result，业务错误输出 error 并退出 2。period 从 0 开始，−1 表示整体输入错误。blocked 指首个无法继续的时期，min_opening 与 max_opening 是可达期初库存的两端，中间可能有缺口。输入上限和复杂度见[算法说明](docs/design.md)。
+
+## 本地网页及性能基准
+
+```sh
+moon build --target js --release --deny-warn
+python tools/site.py
+node tools/check_site.mjs
+node tools/benchmark.mjs
+python -m http.server 8731 --bind 127.0.0.1 --directory _build/site
+```
+
+然后访问 http://127.0.0.1:8731/ 。构建脚本只将 HTML、CSS、页面逻辑和带示例的计算引擎写入静态站点目录。不要把整个仓库当作站点根目录。
+
+## 自动验证与部署
+
+GitHub Actions 在 Ubuntu、macOS、Windows 上执行 wasm-gc 与 JS 的检查、发布构建、测试，以及独立穷举、下游调用和网页引擎验证。Ubuntu 和 macOS 另跑 `moon test --target native --release --deny-warn`（需 C 编译器）。Ubuntu 记录性能数据。只有 main 分支的三个系统均通过，才允许部署本次构建的 GitHub Pages 文件。PR 不部署。
 
 ## 复验
 
