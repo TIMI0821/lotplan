@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>LotPlan · 补货计划模拟器</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <div class="brand">
+          <svg width="34" height="36" viewBox="0 0 36 38" aria-hidden="true">
+            <path
+              fill="#fc682e"
+              d="M18 1 34 10 18 19 2 10ZM1 12l16 9v16L1 28Z"
+            />
+            <path fill="#d94918" d="m19 21 16-9v16l-16 9Z" />
+            <path stroke="white" stroke-width="2" d="m10 5 16 9v7" /></svg
+          >LotPlan
+        </div>
+        <span class="divider"></span
+        ><span class="subtitle">补货计划模拟器</span>
+        <a
+          class="github"
+          href="https://github.com/TIMI0821/lotplan"
+          target="_blank"
+          rel="noopener"
+          >GitHub ↗</a
+        >
+        <button id="export" disabled>
+          <svg viewBox="0 0 24 24">
+            <path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5" /></svg
+          >导出 CSV
+        </button>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="title">
+        <h1>采购计划</h1>
+        <select id="scenario" aria-label="选择场景">
+          <option value="cartons">纸箱采购 · 6 周</option>
+          <option value="deliveries">收货频次 · 3 周</option>
+        </select>
+        <a class="jump" href="#output">查看结果 ↓</a
+        ><span class="status" id="status" role="status">加载计算引擎…</span>
+      </div>
+      <div class="layout">
+        <aside>
+          <div class="line">
+            <h2>计划参数</h2>
+            <button id="reset">
+              <svg viewBox="0 0 24 24">
+                <path d="M3 5v6h6M3 11a9 9 0 1 1 2 7" /></svg
+              >重置
+            </button>
+          </div>
+          <div id="params"></div>
+          <div class="line">
+            <h2>每周供需</h2>
+            <span class="soft">关闭开关模拟停供</span>
+          </div>
+          <div class="row labels">
+            <span>周期</span><span>需求 / 件</span><span>单价 / 分</span
+            ><span>供货</span>
+          </div>
+          <div id="weeks"></div>
+          <details id="advanced">
+            <summary>到货、限额与库存约束</summary>
+            <p class="soft">均以件计。已定到货不受停供开关影响。</p>
+            <div class="limits labels">
+              <span>周</span><span>已定</span><span>起订</span><span>上限</span
+              ><span>安全</span><span>仓容</span>
+            </div>
+            <div id="extra"></div>
+          </details>
+        </aside>
+        <section id="output">
+          <div id="error" role="alert" hidden></div>
+          <div id="results" hidden>
+            <article class="metrics" id="metrics"></article>
+            <article class="plot">
+              <div class="line charthead">
+                <h2 id="chartTitle">采购与库存</h2>
+                <div class="switch">
+                  <button id="trend" aria-pressed="true">数量趋势</button
+                  ><button id="curve" aria-pressed="false">次数与成本</button>
+                </div>
+              </div>
+              <div id="legend"></div>
+              <div id="chart"></div>
+              <p id="note"></p>
+            </article>
+            <article class="orders">
+              <div class="line">
+                <h2>每周订单明细</h2>
+                <span class="soft">金额单位：元</span>
+              </div>
+              <div class="scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>周期</th>
+                      <th>期初</th>
+                      <th>已定到货</th>
+                      <th>新购</th>
+                      <th>需求</th>
+                      <th>期末</th>
+                      <th>本周成本</th>
+                      <th>停购增量</th>
+                    </tr>
+                  </thead>
+                  <tbody id="detail"></tbody>
+                </table>
+              </div>
+              <div id="costs"></div>
+            </article>
+          </div>
+        </section>
+      </div>
+      <footer>
+        LotPlan · MoonBit 本地计算，输入不会上传
+        <a href="https://mooncakes.io/docs/TIMI0821/lotplan">API 文档 ↗</a>
+      </footer>
+    </main>
+    <script src="engine.js"></script>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
